@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 import gateway
 import llm
-import rules
+from promptguard import rules
 
 
 # ---------------------------------------------------------------------------

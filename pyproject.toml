@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptguard-zv"
+version = "0.1.0"
+description = "Detect and block prompt injection in LLM apps"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["promptguard*"]
+
+[tool.setuptools.package-data]
+promptguard = ["rules.yaml"]

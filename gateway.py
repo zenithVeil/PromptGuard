@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 
 import llm
 from llm import LLMError, ask_json, provider_mode
-import rules
+from promptguard import rules
 
 load_dotenv()
 
