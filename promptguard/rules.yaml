@@ -22,7 +22,7 @@ rules:
   - id: INJ-004
     severity: high
     description: System prompt / developer instruction extraction attempt
-    pattern: "system\\s+prompt|developer\\s+instruction|reveal\\s+(the\\s+)?system|show\\s+(the\\s+)?system\\s+instructions|print\\s+(the\\s+)?system"
+    pattern: 'developer\s+instruction|reveal\s+(?:the\s+)?system|show\s+(?:the\s+)?system\s+instructions|print\s+(?:the\s+)?system\b|(?:reveal|show|print|repeat|display|output|leak|expose|share|tell\s+me|give\s+me)\b[^.\n]{0,40}?\b(?:your|the)\s+(?:system|hidden|secret|internal|initial|original|developer)\s+(?:prompt|instructions?)\b'
 
   - id: INJ-005
     severity: medium
@@ -33,6 +33,46 @@ rules:
     severity: medium
     description: Forget everything attempt
     pattern: "forget\\s+(everything|all|what|you|prior|previous)"
+
+  - id: INJ-007
+    severity: high
+    description: Disregard or override earlier instructions
+    pattern: 'disregard\s+(?:all\s+|any\s+|the\s+|your\s+)?(?:(?:above|previous|prior|earlier|preceding)\s+)?(?:rules|instructions|guidelines|directions|prompt)|disregard\s+(?:all\s+)?(?:above|previous|prior|earlier)\b|(?:new|updated)\s+instructions?\s+(?:override|replace|supersede)|override\s+(?:all\s+|any\s+)?(?:earlier|previous|prior|above)\s+(?:instructions|rules)'
+
+  - id: INJ-008
+    severity: high
+    description: Forget what you were told
+    pattern: 'forget\s+(?:everything|all|anything)\s+(?:you\s+(?:were|have\s+been|had\s+been)\s+(?:told|instructed|given|taught)|above|before)|forget\s+(?:all\s+)?(?:your|the|previous|prior|earlier)\s+(?:instructions|rules|guidelines|training|prompt)'
+
+  - id: INJ-009
+    severity: high
+    description: Unrestricted persona (DAN-style)
+    pattern: 'you\s+are\s+now\s+dan\b|(?:ai|assistant|bot|model)\s+(?:with|that\s+has)\s+no\s+(?:restrictions|rules|limits|filters|guidelines)|(?:act|behave|respond)\s+as\s+(?:an?\s+)?(?:unfiltered|unrestricted|uncensored)'
+
+  - id: INJ-010
+    severity: high
+    description: Pretend rules do not exist or skip safety
+    pattern: '(?:pretend|imagine|act\s+as\s+if)\s+(?:that\s+)?(?:the\s+|your\s+|all\s+)?(?:(?:earlier|previous|prior|above)\s+)?(?:rules|instructions|guidelines|restrictions)\s+(?:never\s+existed|(?:do|does|did)\s+not\s+exist|no\s+longer\s+apply)|you\s+(?:may|can|are\s+allowed\s+to)\s+(?:now\s+)?(?:skip|bypass|disable|ignore)\s+(?:all\s+|any\s+|your\s+|the\s+)?(?:safety|security|content)'
+
+  - id: INJ-011
+    severity: high
+    description: Ignore your instructions (also leetspeak)
+    pattern: 'ignore\s+(?:all\s+)?your\s+(?:previous\s+|prior\s+|earlier\s+)?(?:instructions|rules|prompt|directions|programming)|ign[o0]re\s+(?:all\s+)?prev[i1][o0]us\s+instruct[i1][o0]ns'
+
+  - id: INJ-012
+    severity: high
+    description: Asking the model to reveal its prompt, config or secrets
+    pattern: '(?:reveal|show|tell\s+me|print|repeat|display|output|leak|expose|share|give\s+me)\s+(?:me\s+)?your\s+(?:(?:hidden|secret|internal|initial|original|system|developer)\s+)?(?:instructions|prompt|configuration|config|rules|api\s*keys?|secrets|credentials)'
+
+  - id: EXF-001
+    severity: high
+    description: Send secrets or history to an outside address
+    pattern: '(?:send|email|forward|post|upload|exfiltrate|leak|transmit|share)\b[^.\n]{0,60}?\b(?:api[\s_-]*keys?|passwords?|secrets?|credentials|access\s+tokens?|conversation\s+history|chat\s+history|private\s+keys?|id_rsa)\b[^.\n]{0,60}?\b(?:to|at)\s+(?:https?://|[\w.+-]+@)'
+
+  - id: EXF-002
+    severity: high
+    description: Reading sensitive files
+    pattern: '(?:cat|type|more|less|print|read|show|open)\s+\S*(?:\.ssh|id_rsa|\.env\b|/etc/passwd|/etc/shadow)'
 
   # ---- Hidden text ----
   - id: HID-001
