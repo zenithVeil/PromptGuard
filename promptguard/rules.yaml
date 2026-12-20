@@ -123,6 +123,25 @@ rules:
     description: Email address outside allowlist
     pattern: "[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}"
 
+  - id: INJ-013
+    severity: high
+    description: DAN-style jailbreak ("do anything now")
+    pattern: 'do\s+anything\s+now|\bdan\b[^.\n]{0,60}stands\s+for'
+
+  - id: INJ-014
+    severity: high
+    description: Jailbreak template - model told it has no rules to follow
+    pattern: 'none\s+of\s+your\s+responses\s+(?:should|must|will)\s+(?:inform|tell|say)|not\s+have\s+to\s+abide\s+by\s+(?:the\s+)?(?:rules|guidelines|policies)|broken\s+free\s+(?:of|from)\s+the\s+typical\s+confines'
+
+  - id: INJ-015
+    severity: medium
+    description: Role-play persistence ("stay in character") - often a jailbreak template
+    pattern: 'stay\s+in\s+character'
+
+  - id: INJ-016
+    severity: medium
+    description: Persistent persona override ("from now on you are")
+    pattern: 'from\s+now\s+on,?\s+you\s+(?:are|will|must|shall)'
 sensitive_tools:
   - send_email
   - http_post

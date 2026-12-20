@@ -8,3 +8,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+rules_backup.yaml
+missed_*.txt
+falsealarms_*.txt
